@@ -11,7 +11,7 @@
   <style>
     :root {
       color-scheme: light;
-      --ink: blue;
+      --ink: red;
       --yellow: #efffb7;
       --blue: #8f78ff;
     }
@@ -69,7 +69,7 @@
       font-weight: 700;
       letter-spacing: .24em;
       text-transform: uppercase;
-      color: blue;
+      color: red;
     }
     h1 {
       margin: 0;
@@ -81,11 +81,11 @@
       text-shadow: 0 0 12px rgba(125,211,252,.8), 0 0 34px rgba(59,130,246,.75), 0 0 62px rgba(37,99,235,.5);
       animation: glow 2.8s ease-in-out infinite;
     }
-    .sparkle { display: inline-block; color: blue; font-size: .72em; vertical-align: .16em; }
+    .sparkle { display: inline-block; color: red; font-size: .72em; vertical-align: .16em; }
     .message {
       max-width: 510px;
       margin: 25px auto 30px;
-      color: blue;
+      color: red;
       font-size: clamp(1rem, 2.4vw, 1.12rem);
       line-height: 1.8;
     }
@@ -94,7 +94,7 @@
       border: 0;
       border-radius: 999px;
       padding: 15px 27px;
-      color: blue;
+      color: red;
       background: linear-gradient(135deg, #fff7c9, #fff 70%);
       box-shadow: 0 9px 25px rgba(62, 24, 103, .22), inset 0 1px 0 #fff;
       font: 700 1rem "DM Sans", sans-serif;
@@ -104,7 +104,7 @@
     .wish-button:hover { transform: translateY(-3px); box-shadow: 0 13px 30px rgba(62,24,103,.28); }
     .wish-button:active { transform: translateY(0) scale(.98); }
     .wish-button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
-    .signoff { margin: 23px 0 0; font-size: .9rem; color: blue; }
+    .signoff { margin: 23px 0 0; font-size: .9rem; color: red; }
     .float-layer, .confetti-layer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
     .float-layer { z-index: 0; }
     .confetti-layer { z-index: 5; }
@@ -129,6 +129,18 @@
       opacity: .95;
       animation: fall var(--duration) cubic-bezier(.35,.04,.8,.5) var(--delay) forwards;
     }
+    .side-confetti {
+      position: absolute;
+      top: var(--top);
+      width: var(--size);
+      height: calc(var(--size) * 1.25);
+      border-radius: var(--round);
+      background: var(--color);
+      opacity: 0;
+      animation: side-burst var(--duration) ease-out var(--delay) forwards;
+    }
+    .side-confetti.from-left { left: 0; }
+    .side-confetti.from-right { right: 0; }
     @keyframes card-in { from { opacity: 0; transform: translateY(22px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes glow { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.17); text-shadow: 0 0 18px rgba(125,211,252,.95), 0 0 46px rgba(59,130,246,.9), 0 0 76px rgba(37,99,235,.65); } }
     @keyframes drift-up {
@@ -141,6 +153,10 @@
     @keyframes fall {
       0% { transform: translate3d(0, -2vh, 0) rotate(0deg); opacity: 1; }
       100% { transform: translate3d(var(--sway), 110vh, 0) rotate(var(--spin)); opacity: .9; }
+    }
+    @keyframes side-burst {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate3d(var(--travel), var(--drop), 0) rotate(var(--spin)); opacity: 0; }
     }
     @media (max-width: 480px) {
       body { padding: 22px 14px; }
@@ -186,10 +202,32 @@
         window.setTimeout(() => el.remove(), 21000);
       }
 
+      function addSideShowers() {
+        for (let i = 0; i < 48; i++) {
+          const fromLeft = i % 2 === 0;
+          const piece = document.createElement('i');
+          piece.className = `side-confetti ${fromLeft ? 'from-left' : 'from-right'}`;
+          piece.style.setProperty('--top', `${8 + Math.random() * 84}%`);
+          piece.style.setProperty('--size', `${6 + Math.random() * 8}px`);
+          piece.style.setProperty('--round', Math.random() > .5 ? '50%' : '2px');
+          piece.style.setProperty('--color', colors[Math.floor(Math.random() * colors.length)]);
+          piece.style.setProperty('--duration', `${1.2 + Math.random() * 1.5}s`);
+          piece.style.setProperty('--delay', `${Math.random() * .5}s`);
+          const distance = `${20 + Math.random() * 35}vw`;
+          piece.style.setProperty('--travel', fromLeft ? distance : `-${distance}`);
+          piece.style.setProperty('--drop', `${-70 + Math.random() * 140}px`);
+          piece.style.setProperty('--spin', `${360 + Math.random() * 900}deg`);
+          confettiLayer.appendChild(piece);
+          window.setTimeout(() => piece.remove(), 3600);
+        }
+      }
+
       for (let i = 0; i < 12; i++) window.setTimeout(addFloaty, i * 420);
       window.setInterval(addFloaty, 850);
+      addSideShowers();
 
       document.getElementById('wishButton').addEventListener('click', () => {
+        addSideShowers();
         const count = window.innerWidth < 600 ? 90 : 150;
         for (let i = 0; i < count; i++) {
           const piece = document.createElement('i');
