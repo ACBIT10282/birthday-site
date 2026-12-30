@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8d54d7">
+  <title>Happy Birthday, Abhik!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #fffafc;
+      --yellow: #efffb7;
+      --blue: #8f78ff;
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      overflow-x: hidden;
+      display: grid;
+      place-items: center;
+      padding: 32px 18px;
+      color: var(--ink);
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: linear-gradient(135deg, #f4d35e 0%, #a8d96c 48%, #2e9f68 100%);
+      isolation: isolate;
+    }
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      width: 44vmax;
+      height: 44vmax;
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: .2;
+      pointer-events: none;
+    }
+    body::before { top: -25vmax; left: -13vmax; background: #ffd2f0; }
+    body::after { bottom: -28vmax; right: -14vmax; background: #ffd465; }
+    .scene { width: min(100%, 760px); position: relative; z-index: 1; }
+    .card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(34px, 7vw, 72px) clamp(24px, 7vw, 76px);
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.36);
+      border-radius: 30px;
+      background: rgba(255,255,255,.16);
+      box-shadow: 0 24px 80px rgba(49, 19, 92, .24), inset 0 1px 0 rgba(255,255,255,.25);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      animation: card-in .9s cubic-bezier(.2,.75,.25,1) both;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 12% auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.8), transparent);
+    }
+    .eyebrow {
+      margin: 0 0 18px;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.82);
+    }
+    h1 {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2.6rem, 9vw, 5.6rem);
+      line-height: 1.05;
+      letter-spacing: -.045em;
+      text-wrap: balance;
+      text-shadow: 0 0 12px rgba(125,211,252,.8), 0 0 34px rgba(59,130,246,.75), 0 0 62px rgba(37,99,235,.5);
+      animation: glow 2.8s ease-in-out infinite;
+    }
+    .sparkle { display: inline-block; color: #fff0a9; font-size: .72em; vertical-align: .16em; }
+    .message {
+      max-width: 510px;
+      margin: 25px auto 30px;
+      color: rgba(255,255,255,.91);
+      font-size: clamp(1rem, 2.4vw, 1.12rem);
+      line-height: 1.8;
+    }
+    .wish-button {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 15px 27px;
+      color: #713b88;
+      background: linear-gradient(135deg, #fff7c9, #fff 70%);
+      box-shadow: 0 9px 25px rgba(62, 24, 103, .22), inset 0 1px 0 #fff;
+      font: 700 1rem "DM Sans", sans-serif;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .wish-button:hover { transform: translateY(-3px); box-shadow: 0 13px 30px rgba(62,24,103,.28); }
+    .wish-button:active { transform: translateY(0) scale(.98); }
+    .wish-button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+    .signoff { margin: 23px 0 0; font-size: .9rem; color: rgba(255,255,255,.76); }
+    .float-layer, .confetti-layer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+    .float-layer { z-index: 0; }
+    .confetti-layer { z-index: 5; }
+    .floaty {
+      position: absolute;
+      bottom: -60px;
+      left: var(--left);
+      font-size: var(--size);
+      opacity: 0;
+      filter: drop-shadow(0 3px 5px rgba(65,25,90,.15));
+      animation: drift-up var(--duration) linear var(--delay) infinite;
+      will-change: transform, opacity;
+    }
+    .confetti {
+      position: absolute;
+      top: -18px;
+      left: var(--left);
+      width: var(--size);
+      height: calc(var(--size) * 1.25);
+      border-radius: var(--round);
+      background: var(--color);
+      opacity: .95;
+      animation: fall var(--duration) cubic-bezier(.35,.04,.8,.5) var(--delay) forwards;
+    }
+    @keyframes card-in { from { opacity: 0; transform: translateY(22px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes glow { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.17); text-shadow: 0 0 18px rgba(125,211,252,.95), 0 0 46px rgba(59,130,246,.9), 0 0 76px rgba(37,99,235,.65); } }
+    @keyframes drift-up {
+      0% { transform: translate3d(0, 0, 0) rotate(-12deg); opacity: 0; }
+      10% { opacity: .75; }
+      50% { transform: translate3d(24px, -55vh, 0) rotate(12deg); }
+      90% { opacity: .65; }
+      100% { transform: translate3d(-18px, -112vh, 0) rotate(-8deg); opacity: 0; }
+    }
+    @keyframes fall {
+      0% { transform: translate3d(0, -2vh, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate3d(var(--sway), 110vh, 0) rotate(var(--spin)); opacity: .9; }
+    }
+    @media (max-width: 480px) {
+      body { padding: 22px 14px; }
+      .card { border-radius: 24px; }
+      .message { margin-top: 21px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+      .floaty { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="float-layer" aria-hidden="true" id="floatLayer"></div>
+  <main class="scene">
+    <section class="card" aria-labelledby="birthday-title">
+      <p class="eyebrow">A little celebration for you</p>
+      <h1 id="birthday-title"><span class="sparkle" aria-hidden="true">✦</span> Happy Birthday Abhik! <span class="sparkle" aria-hidden="true">✦</span></h1>
+      <p class="message">May your day be filled with all the little things that make you smile, the people who make you feel loved, and a year ahead full of wonderful surprises. You deserve every bit of happiness coming your way!</p>
+      <button class="wish-button" id="wishButton" type="button">Make a Wish <span aria-hidden="true">✨</span></button>
+      <p class="signoff">Here’s to your brightest year yet 💜</p>
+    </section>
+  </main>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+  <script>
+    (() => {
+      const floatLayer = document.getElementById('floatLayer');
+      const confettiLayer = document.getElementById('confettiLayer');
+      const emojis = ['🎂', '🎈', '🎁', '⭐', '💖'];
+      const colors = ['#7b2cbf', '#d62828', '#1565c0', '#f72585', '#5a189a', '#c1121f', '#003f88'];
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      function addFloaty() {
+        if (reduceMotion.matches) return;
+        const el = document.createElement('span');
+        el.className = 'floaty';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.setProperty('--left', `${Math.random() * 100}%`);
+        el.style.setProperty('--size', `${20 + Math.random() * 20}px`);
+        el.style.setProperty('--duration', `${9 + Math.random() * 9}s`);
+        el.style.setProperty('--delay', `${Math.random() * 2}s`);
+        floatLayer.appendChild(el);
+        window.setTimeout(() => el.remove(), 21000);
+      }
+
+      for (let i = 0; i < 12; i++) window.setTimeout(addFloaty, i * 420);
+      window.setInterval(addFloaty, 850);
+
+      document.getElementById('wishButton').addEventListener('click', () => {
+        const count = window.innerWidth < 600 ? 90 : 150;
+        for (let i = 0; i < count; i++) {
+          const piece = document.createElement('i');
+          piece.className = 'confetti';
+          piece.style.setProperty('--left', `${Math.random() * 100}%`);
+          piece.style.setProperty('--size', `${6 + Math.random() * 8}px`);
+          piece.style.setProperty('--round', Math.random() > .5 ? '50%' : '2px');
+          piece.style.setProperty('--color', colors[Math.floor(Math.random() * colors.length)]);
+          piece.style.setProperty('--duration', `${2.4 + Math.random() * 2.4}s`);
+          piece.style.setProperty('--delay', `${Math.random() * .65}s`);
+          piece.style.setProperty('--sway', `${-100 + Math.random() * 200}px`);
+          piece.style.setProperty('--spin', `${360 + Math.random() * 900}deg`);
+          confettiLayer.appendChild(piece);
+          window.setTimeout(() => piece.remove(), 5600);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
